@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumBit Exchange | Licensed Bitcoin Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e429f;
+            --secondary: #047857;
+            --dark: #111827;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --success: #059669;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f3f4f6;
+            color: var(--dark);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.75rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .container {
+            display: flex;
+            flex: 1;
+        }
+        
+        .sidebar {
+            width: 260px;
+            background-color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            height: calc(100vh - 76px);
+            position: sticky;
+            top: 76px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .nav-item {
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: #f3f4f6;
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background-color: #eff6ff;
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .license-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .license-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .balance-display {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .balance-change {
+            font-size: 0.875rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--dark);
+        }
+        
+        .btn-outline:hover {
+            background-color: #f9fafb;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .trading-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .trading-pair {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        
+        .testimonial-alert {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem;
+            z-index: 1000;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+        
+        .login-modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-content {
+            background-color: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 400px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .investment-option {
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .investment-option:hover {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+        
+        .investment-option.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+        
+        .verification-badge {
+            background-color: #fef3c7;
+            border: 1px solid var(--warning);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .verification-badge i {
+            color: var(--warning);
+            font-size: 1.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .nav-text {
+                display: none;
+            }
+            .trading-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="login-modal">
+        <div class="login-content">
+            <div class="login-title">Welcome to QuantumBit Exchange</div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" id="login-username" placeholder="Enter your username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="login-password" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="login-submit">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main App -->
+    <div id="main-app" style="display: none;">
+        <header>
+            <div class="logo">
+                <i class="fas fa-coins logo-icon"></i>
+                <span class="logo-text">QuantumBit Exchange</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar" id="user-avatar">DD</div>
+                <div>
+                    <div style="font-weight: 600;" id="user-name">Derrick Dawson</div>
+                    <div style="font-size: 0.875rem; color: var(--gray);">Platinum Trader</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="nav-links">
+                    <li class="nav-item active" data-section="dashboard"><i class="fas fa-home nav-icon"></i><span class="nav-text">Dashboard</span></li>
+                    <li class="nav-item" data-section="trading"><i class="fas fa-chart-line nav-icon"></i><span class="nav-text">Trading</span></li>
+                    <li class="nav-item" data-section="wallet"><i class="fas fa-wallet nav-icon"></i><span class="nav-text">Wallet</span></li>
+                    <li class="nav-item" data-section="withdraw"><i class="fas fa-money-bill-transfer nav-icon"></i><span class="nav-text">Withdraw</span></li>
+                    <li class="nav-item" data-section="deposit"><i class="fas fa-plus-circle nav-icon"></i><span class="nav-text">Deposit</span></li>
+                    <li class="nav-item" data-section="transactions"><i class="fas fa-exchange-alt nav-icon"></i><span class="nav-text">Transactions</span></li>
+                    <li class="nav-item" data-section="invest"><i class="fas fa-chart-simple nav-icon"></i><span class="nav-text">Invest</span></li>
+                    <li class="nav-item" data-section="security"><i class="fas fa-shield-alt nav-icon"></i><span class="nav-text">Security</span></li>
+                    <li class="nav-item" data-section="licenses"><i class="fas fa-file-certificate nav-icon"></i><span class="nav-text">Licenses</span></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content" id="main-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section">
+                    <div class="license-header">
+                        <div class="license-badge"><i class="fas fa-shield-check"></i><span>FINANCIAL CONDUCT AUTHORITY LICENSED</span></div>
+                        <h1>Welcome back, Derrick!</h1>
+                        <p>Your portfolio is performing excellently today.</p>
+                        <div class="stats-grid">
+                            <div class="stat-item"><span class="stat-label">License Number</span><span class="stat-value">QBX-8473-2026</span></div>
+                            <div class="stat-item"><span class="stat-label">Regulator</span><span class="stat-value">FCA #192837</span></div>
+                            <div class="stat-item"><span class="stat-label">Member Since</span><span class="stat-value">January 2025</span></div>
+                            <div class="stat-item"><span class="stat-label">Tier Level</span><span class="stat-value">Platinum</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-title"><span>Total Portfolio Value</span><i class="fas fa-chart-pie" style="color: var(--primary);"></i></div>
+                            <div class="balance-display" id="total-balance">$690,603.90</div>
+                            <div class="balance-change" id="balance-change">+5.2% today</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Bitcoin (BTC)</span><i class="fab fa-bitcoin" style="color: #f7931a;"></i></div>
+                            <div class="balance-display" id="btc-balance">8.3412 BTC</div>
+                            <div class="balance-change" id="btc-value">≈ $320,197.81</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>USD Fiat Balance</span><i class="fas fa-dollar-sign" style="color: var(--secondary);"></i></div>
+                            <div class="balance-display" id="usd-balance">$370,406.09</div>
+                            <div class="balance-change">Available for trading & investment</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Recent Activity</div>
+                        <table id="recent-transactions">
+                            <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+                            <tbody><tr><td>2025-03-15</td><td>Buy BTC</td><td>0.25 BTC</td><td style="color: var(--success);">Completed</td></tr>
+                            <tr><td>2025-03-14</td><td>Investment Profit</td><td>$1,250.00</td><td style="color: var(--success);">Credited</td></tr>
+                            <tr><td>2025-03-10</td><td>Sell ETH</td><td>2.1 ETH</td><td style="color: var(--success);">Completed</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Trading Section -->
+                <section id="trading-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Trading Platform</h2><div class="trading-pair"><i class="fab fa-bitcoin"></i><span>BTC/USD</span><span id="btc-price" style="color: var(--secondary);">$38,450.20</span></div></div>
+                    <div class="trading-container">
+                        <div class="card">
+                            <div class="card-title">Buy / Sell Bitcoin</div>
+                            <div class="form-group"><label class="form-label">Order Type</label><select class="form-select" id="order-type"><option>Market Order</option><option>Limit Order</option></select></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div><label class="form-label">Buy BTC</label><input type="number" class="form-control" id="buy-amount" placeholder="0.00" step="0.001"><button class="btn btn-success" id="buy-btc-btn" style="width:100%; margin-top:0.5rem"><i class="fas fa-arrow-up"></i> Buy Bitcoin</button><div id="buy-cost" style="margin-top:0.5rem; font-size:0.875rem; color:var(--gray); text-align:center;">Cost: $0.00</div></div>
+                                <div><label class="form-label">Sell BTC</label><input type="number" class="form-control" id="sell-amount" placeholder="0.00" step="0.001"><button class="btn btn-danger" id="sell-btc-btn" style="width:100%; margin-top:0.5rem"><i class="fas fa-arrow-down"></i> Sell Bitcoin</button><div id="sell-revenue" style="margin-top:0.5rem; font-size:0.875rem; color:var(--gray); text-align:center;">Revenue: $0.00</div></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Market Prices</div>
+                            <div id="market-prices"><div style="display:flex; justify-content:space-between; padding:0.5rem 0;"><span>BTC/USD</span><span>$38,450.20 <span style="color:var(--success);">+2.4%</span></span></div>
+                            <div style="display:flex; justify-content:space-between; padding:0.5rem 0;"><span>ETH/USD</span><span>$2,850.75 <span style="color:var(--success);">+1.8%</span></span></div>
+                            <div style="display:flex; justify-content:space-between; padding:0.5rem 0;"><span>LTC/USD</span><span>$92.30 <span style="color:var(--danger);">-0.5%</span></span></div></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Wallet Section -->
+                <section id="wallet-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Your Wallets</h2><button class="btn btn-outline" id="refresh-wallet"><i class="fas fa-sync-alt"></i> Refresh</button></div>
+                    <div class="cards-grid">
+                        <div class="card"><div class="card-title"><span>Bitcoin Wallet</span><i class="fab fa-bitcoin" style="color:#f7931a;"></i></div><div class="balance-display" id="wallet-btc">8.3412 BTC</div><div class="balance-change">≈ $320,197.81</div><button class="btn btn-outline" style="margin-top:1rem;" onclick="copyAddress('btc')"><i class="fas fa-copy"></i> Receive Address</button></div>
+                        <div class="card"><div class="card-title"><span>Ethereum Wallet</span><i class="fab fa-ethereum" style="color:#627eea;"></i></div><div class="balance-display" id="wallet-eth">12.5 ETH</div><div class="balance-change">≈ $35,634.38</div><button class="btn btn-outline" style="margin-top:1rem;" onclick="copyAddress('eth')"><i class="fas fa-copy"></i> Receive Address</button></div>
+                        <div class="card"><div class="card-title"><span>USD Wallet</span><i class="fas fa-dollar-sign" style="color:var(--secondary);"></i></div><div class="balance-display" id="wallet-usd">$370,406.09</div><div class="balance-change">Fiat Balance</div><button class="btn btn-outline" style="margin-top:1rem;" id="deposit-from-wallet"><i class="fas fa-plus"></i> Deposit USD</button></div>
+                    </div>
+                </section>
+                
+                <!-- Withdraw Section with $200 Verification Fee -->
+                <section id="withdraw-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Withdraw Funds</h2><button class="btn btn-outline" id="back-to-dashboard"><i class="fas fa-arrow-left"></i> Back</button></div>
+                    
+                    <!-- Step 1: Normal Withdrawal Form -->
+                    <div id="withdraw-step1" class="card" style="max-width:600px; margin:0 auto;">
+                        <div class="card-title">Bitcoin Withdrawal</div>
+                        <div class="verification-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <div><strong>Withdrawal Verification Required</strong><br><small>For security, a one-time $200 BTC verification fee is required before your first withdrawal. This fee is refunded after verification.</small></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Amount (BTC)</label><input type="number" class="form-control" id="withdraw-amount-input" placeholder="0.00" step="0.001"><div style="font-size:0.875rem; color:var(--gray); margin-top:0.25rem;">Available: <span id="available-btc">8.3412 BTC</span></div></div>
+                        <div class="form-group"><label class="form-label">Destination Wallet Address</label><input type="text" class="form-control" id="withdraw-address" placeholder="Enter Bitcoin address"></div>
+                        <div class="form-group"><label class="form-label">2FA Code</label><input type="text" class="form-control" id="withdraw-2fa" placeholder="Enter 6-digit code" maxlength="6"></div>
+                        <button class="btn btn-primary" id="proceed-to-verification" style="width:100%"><i class="fas fa-arrow-right"></i> Proceed to Verification</button>
+                    </div>
+                    
+                    <!-- Step 2: $200 Verification Payment Required -->
+                    <div id="withdraw-step2" class="card" style="max-width:600px; margin:0 auto; display:none;">
+                        <div class="card-title"><i class="fas fa-lock"></i> Security Verification Required</div>
+                        <div class="verification-badge" style="background-color:#fee2e2; border-color:var(--danger);">
+                            <i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i>
+                            <div><strong>Action Required: $200 BTC Verification Fee</strong><br><small>To complete your withdrawal, you must send exactly $200 worth of Bitcoin to our verification address. This fee is fully refundable and will be credited back to your account after withdrawal processing.</small></div>
+                        </div>
+                        <div class="wallet-address-container" style="text-align:center; background:#f8fafc; padding:1.5rem; border-radius:0.75rem;">
+                            <p><strong>Send $200 in Bitcoin to this address:</strong></p>
+                            <div style="background:white; padding:1rem; border-radius:0.5rem; font-family:monospace; word-break:break-all; border:1px dashed var(--border);" id="verification-address">35DrUNecGXnuhQvizUTxYD42WN9PqcHUHz</div>
+                            <button class="copy-btn" id="copy-verification-address" style="margin-top:1rem;"><i class="fas fa-copy"></i> Copy Address</button>
+                            <div style="margin-top:1rem; font-size:0.875rem; color:var(--gray);">Amount in BTC: <strong id="verification-btc-amount">0.0052 BTC</strong> (based on current BTC price)</div>
+                        </div>
+                        <div class="form-group" style="margin-top:1rem;">
+                            <label class="form-label">Transaction ID (After sending payment)</label>
+                            <input type="text" class="form-control" id="verification-txid" placeholder="Enter your transaction ID">
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button class="btn btn-outline" id="back-to-step1" style="flex:1"><i class="fas fa-arrow-left"></i> Back</button>
+                            <button class="btn btn-success" id="confirm-verification-payment" style="flex:2"><i class="fas fa-check-circle"></i> Confirm Payment & Complete Withdrawal</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Withdrawal Success -->
+                    <div id="withdraw-step3" class="card" style="max-width:500px; margin:0 auto; text-align:center; display:none;">
+                        <i class="fas fa-check-circle" style="font-size:4rem; color:var(--success);"></i>
+                        <h2 style="margin:1rem 0;">Withdrawal Initiated!</h2>
+                        <p>Your Bitcoin withdrawal has been successfully processed. The $200 verification fee has been refunded to your account.</p>
+                        <div style="background:#f3f4f6; padding:1rem; border-radius:0.5rem; margin:1rem 0;">
+                            <p><strong>Transaction ID:</strong> <span id="final-txid">QBX-XXXXXXXX</span></p>
+                            <p><strong>Amount:</strong> <span id="final-amount">0.00 BTC</span></p>
+                        </div>
+                        <button class="btn btn-primary" id="withdrawal-done"><i class="fas fa-home"></i> Back to Dashboard</button>
+                    </div>
+                </section>
+                
+                <!-- Deposit Section -->
+                <section id="deposit-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Deposit Funds</h2><button class="btn btn-outline" id="back-to-dashboard-deposit"><i class="fas fa-arrow-left"></i> Back</button></div>
+                    <div class="card" style="max-width:500px; margin:0 auto;">
+                        <div class="card-title">Crypto Deposit</div>
+                        <div class="form-group"><label class="form-label">Select Cryptocurrency</label><select class="form-select" id="deposit-crypto"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>Litecoin (LTC)</option></select></div>
+                        <div class="form-group"><label class="form-label">Deposit Amount (Optional)</label><input type="number" class="form-control" id="deposit-amount-input" placeholder="0.00"></div>
+                        <div class="wallet-address-container" style="text-align:center;"><p>Send to this address:</p><div style="background:#f3f4f6; padding:1rem; border-radius:0.5rem; font-family:monospace; word-break:break-all;" id="deposit-address-display">35DrUNecGXnuhQvizUTxYD42WN9PqcHUHz</div><button class="copy-btn" id="copy-deposit-address" style="margin-top:1rem;"><i class="fas fa-copy"></i> Copy Address</button><p style="margin-top:1rem; font-size:0.875rem; color:var(--gray);">Funds will be credited after 3 confirmations</p></div>
+                    </div>
+                </section>
+                
+                <!-- Transactions Section -->
+                <section id="transactions-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Transaction History</h2><button class="btn btn-outline" id="export-transactions"><i class="fas fa-download"></i> Export CSV</button></div>
+                    <div class="card">
+                        <table id="full-transactions">
+                            <thead><tr><th>Date</th><th>Type</th><th>Asset</th><th>Amount</th><th>Status</th><th>TX ID</th></tr></thead>
+                            <tbody id="transactions-tbody">
+                                <tr><td>2025-03-15 14:23</td><td>Buy</td><td>BTC</td><td>0.25 BTC</td><td style="color:var(--success);">Completed</td><td>0x7a3f...e92d</td></tr>
+                                <tr><td>2025-03-14 09:15</td><td>Investment</td><td>USD</td><td>$1,250.00</td><td style="color:var(--success);">Completed</td><td>INV-00123</td></tr>
+                                <tr><td>2025-03-12 18:45</td><td>Sell</td><td>ETH</td><td>2.1 ETH</td><td style="color:var(--success);">Completed</td><td>0x3b7e...f41a</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Invest Section -->
+                <section id="invest-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Investment Plans 2025-2026</h2><span style="font-size:0.875rem; color:var(--gray);">Earn passive income with our licensed investment products</span></div>
+                    <div class="cards-grid">
+                        <div class="card"><div class="card-title">Bitcoin Growth Fund</div><div class="balance-display" style="font-size:1.5rem;">+8.5% APY</div><p>Low-risk Bitcoin investment with daily compounding</p><div class="form-group" style="margin-top:1rem;"><label class="form-label">Amount (USD)</label><input type="number" class="form-control" id="invest-btc-amount" placeholder="Min $1,000"></div><button class="btn btn-primary invest-btn" data-plan="btc"><i class="fas fa-chart-line"></i> Invest Now</button></div>
+                        <div class="card"><div class="card-title">Ethereum Staking</div><div class="balance-display" style="font-size:1.5rem;">+6.2% APY</div><p>Stake ETH and earn rewards. Flexible withdrawal</p><div class="form-group" style="margin-top:1rem;"><label class="form-label">Amount (USD)</label><input type="number" class="form-control" id="invest-eth-amount" placeholder="Min $500"></div><button class="btn btn-primary invest-btn" data-plan="eth"><i class="fas fa-chart-line"></i> Stake Now</button></div>
+                        <div class="card"><div class="card-title">Diversified Portfolio</div><div class="balance-display" style="font-size:1.5rem;">+12% APY</div><p>Multi-asset portfolio managed by experts</p><div class="form-group" style="margin-top:1rem;"><label class="form-label">Amount (USD)</label><input type="number" class="form-control" id="invest-port-amount" placeholder="Min $5,000"></div><button class="btn btn-primary invest-btn" data-plan="port"><i class="fas fa-chart-line"></i> Invest Now</button></div>
+                    </div>
+                    <div class="card" style="margin-top:1rem;"><div class="card-title">Your Active Investments</div><table id="investments-table"><thead><tr><th>Plan</th><th>Amount</th><th>Expected Return</th><th>Start Date</th><th>Status</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center; color:var(--gray);">No active investments yet</td></tr></tbody>}</div>
+                </section>
+                
+                <!-- Security Section -->
+                <section id="security-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Security Settings</h2></div>
+                    <div class="cards-grid">
+                        <div class="card"><div class="card-title"><span>Two-Factor Authentication</span><i class="fas fa-shield-alt" style="color:var(--success);"></i></div><p>Protect your account with 2FA</p><button class="btn btn-primary" id="enable-2fa"><i class="fas fa-lock"></i> Enable 2FA</button><div style="margin-top:1rem; font-size:0.875rem; color:var(--gray);">Status: <span style="color:var(--success); font-weight:600;">Enabled (Authenticator)</span></div></div>
+                        <div class="card"><div class="card-title"><span>Whitelist Addresses</span><i class="fas fa-list-check"></i></div><p>Restrict withdrawals to trusted addresses</p><button class="btn btn-outline" id="manage-whitelist"><i class="fas fa-edit"></i> Manage Whitelist</button></div>
+                        <div class="card"><div class="card-title"><span>Login History</span><i class="fas fa-history"></i></div><div id="login-history"><div style="display:flex; justify-content:space-between;"><span>Today, 09:30 AM</span><span>Chrome on Windows</span><span style="color:var(--success);">Current</span></div><div style="display:flex; justify-content:space-between; margin-top:0.5rem;"><span>Yesterday, 10:15 PM</span><span>Mobile App - iOS</span><span>New York, USA</span></div></div></div>
+                    </div>
+                </section>
+                
+                <!-- Licenses Section Updated to 2026 -->
+                <section id="licenses-section" class="content-section" style="display: none;">
+                    <div class="page-title"><h2>Licenses & Compliance</h2></div>
+                    <div class="cards-grid">
+                        <div class="card"><div class="card-title"><span>FCA License</span><i class="fas fa-check-circle" style="color:var(--success);"></i></div><p><strong>License Number:</strong> 192837<br><strong>Issued:</strong> January 15, 2025<br><strong>Expires:</strong> December 31, 2026<br><strong>Status:</strong> Active</p><button class="btn btn-outline"><i class="fas fa-download"></i> Download Certificate</button></div>
+                        <div class="card"><div class="card-title"><span>MSB Registration</span><i class="fas fa-check-circle" style="color:var(--success);"></i></div><p><strong>Registration #:</strong> MSB-8472-2026<br><strong>Jurisdiction:</strong> United States<br><strong>Status:</strong> Active</p></div>
+                        <div class="card"><div class="card-title"><span>Audit Reports</span><i class="fas fa-file-alt"></i></div><p>Proof of Reserves - Latest audit conducted by Deloitte. 100% backed reserves.</p><button class="btn btn-outline"><i class="fas fa-file-pdf"></i> View Latest Audit</button></div>
+                    </div>
+                    <div class="card" style="margin-top:1rem;"><div class="card-title">Regulatory Information</div><p>QuantumBit Exchange is fully licensed and regulated by the Financial Conduct Authority (FCA) under license number 192837. We comply with all AML/KYC requirements and maintain segregated client accounts with top-tier banks. Our proof-of-reserves is published quarterly by independent auditors. <strong>License valid through 2026.</strong></p></div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Testimonial Alert -->
+    <div class="testimonial-alert" id="testimonial-alert">
+        <button class="close-testimonial" id="close-testimonial" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:1.2rem; cursor:pointer;">&times;</button>
+        <div class="testimonial-header" style="display:flex; align-items:center; gap:0.75rem;"><div class="testimonial-avatar" id="testimonial-avatar">SR</div><div><div class="testimonial-author" id="testimonial-author">Sarah Richardson</div><div style="font-size:0.875rem; color:var(--gray);">Professional Trader</div></div></div>
+        <div class="testimonial-text" id="testimonial-text">"QuantumBit Exchange transformed my trading experience. The platform is secure, reliable, and the withdrawal process is seamless!"</div>
+    </div>
+    
+    <!-- Landing Page (Login details removed/hidden) -->
+    <div id="landing-page">
+        <header><div class="logo"><i class="fas fa-coins logo-icon"></i><span class="logo-text">QuantumBit Exchange</span></div><button class="btn btn-primary" id="landing-login-btn"><i class="fas fa-sign-in-alt"></i> Login</button></header>
+        <div class="landing-container" style="max-width:1200px; margin:0 auto; padding:4rem 2rem; text-align:center;"><h1 class="hero-title" style="font-size:3rem;">Licensed Bitcoin Trading Platform 2025-2026</h1><p style="font-size:1.25rem; margin:1rem auto; max-width:700px;">Trade Bitcoin with confidence on our FCA-licensed platform. Institutional-grade security, lightning-fast execution, and competitive fees.</p><button class="btn btn-primary" id="hero-login-btn" style="font-size:1.125rem; padding:1rem 2rem;"><i class="fas fa-chart-line"></i> Start Trading Now</button></div>
+        <footer><div class="logo" style="justify-content:center; margin-bottom:1rem;"><i class="fas fa-coins logo-icon"></i><span class="logo-text">QuantumBit Exchange</span></div><p>© 2025-2026 QuantumBit Exchange. All rights reserved. Cryptocurrency trading involves significant risk.</p></footer>
+    </div>
+    
+    <script>
+        // Application State
+        let state = {
+            btcPrice: 38450.20,
+            ethPrice: 2850.75,
+            btcBalance: 8.3412,
+            ethBalance: 12.5,
+            usdBalance: 370406.09,
+            transactions: [],
+            investments: [],
+            pendingWithdrawal: null,
+            verificationPaid: false
+        };
+        
+        // Helper Functions
+        function updateBalances() {
+            let total = (state.btcBalance * state.btcPrice) + (state.ethBalance * state.ethPrice) + state.usdBalance;
+            document.getElementById('total-balance').innerHTML = `$${total.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+            document.getElementById('btc-balance').innerHTML = `${state.btcBalance.toFixed(4)} BTC`;
+            document.getElementById('btc-value').innerHTML = `≈ $${(state.btcBalance * state.btcPrice).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+            document.getElementById('usd-balance').innerHTML = `$${state.usdBalance.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+            if(document.getElementById('wallet-btc')) document.getElementById('wallet-btc').innerHTML = `${state.btcBalance.toFixed(4)} BTC`;
+            if(document.getElementById('wallet-eth')) document.getElementById('wallet-eth').innerHTML = `${state.ethBalance.toFixed(4)} ETH`;
+            if(document.getElementById('wallet-usd')) document.getElementById('wallet-usd').innerHTML = `$${state.usdBalance.toLocaleString(undefined, {minimumFractionDigits:2})}`;
+            if(document.getElementById('available-btc')) document.getElementById('available-btc').innerHTML = `${state.btcBalance.toFixed(4)} BTC`;
+            
+            let verificationBtc = (200 / state.btcPrice).toFixed(6);
+            let verificationSpan = document.getElementById('verification-btc-amount');
+            if(verificationSpan) verificationSpan.innerHTML = `${verificationBtc} BTC`;
+        }
+        
+        function addTransaction(type, asset, amount, status = 'Completed') {
+            let tx = { date: new Date().toLocaleString(), type, asset, amount, status, txid: Math.random().toString(36).substring(2, 10).toUpperCase() };
+            state.transactions.unshift(tx);
+            updateTransactionsTable();
+        }
+        
+        function updateTransactionsTable() {
+            let tbody = document.getElementById('transactions-tbody');
+            if(tbody) {
+                tbody.innerHTML = state.transactions.slice(0, 10).map(tx => `<tr><td style="padding:0.75rem;">${tx.date}</td><td style="padding:0.75rem;">${tx.type}</td><td style="padding:0.75rem;">${tx.asset}</td><td style="padding:0.75rem;">${tx.amount}</td><td style="padding:0.75rem; color:var(--success);">${tx.status}</td><td style="padding:0.75rem;">${tx.txid}</td>`).join('');
+                if(state.transactions.length === 0) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem;">No transactions yet</td></tr>';
+            }
+        }
+        
+        function initTransactions() {
+            if(state.transactions.length === 0) {
+                state.transactions.push({date: '2025-03-15 14:23', type: 'Buy', asset: 'BTC', amount: '0.25 BTC', status: 'Completed', txid: '0x7a3f...e92d'});
+                state.transactions.push({date: '2025-03-14 09:15', type: 'Investment', asset: 'USD', amount: '$1,250.00', status: 'Completed', txid: 'INV-00123'});
+                state.transactions.push({date: '2025-03-12 18:45', type: 'Sell', asset: 'ETH', amount: '2.1 ETH', status: 'Completed', txid: '0x3b7e...f41a'});
+                state.transactions.push({date: '2025-03-10 11:30', type: 'Deposit', asset: 'BTC', amount: '0.5 BTC', status: 'Completed', txid: '0x1c2d...g83h'});
+                updateTransactionsTable();
+            }
+        }
+        
+        function showSection(sectionName) {
+            const sections = ['dashboard', 'trading', 'wallet', 'withdraw', 'deposit', 'transactions', 'invest', 'security', 'licenses'];
+            sections.forEach(sec => {
+                let el = document.getElementById(`${sec}-section`);
+                if(el) el.style.display = 'none';
+            });
+            let activeSection = document.getElementById(`${sectionName}-section`);
+            if(activeSection) activeSection.style.display = 'block';
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.getAttribute('data-section') === sectionName) item.classList.add('active');
+            });
+        }
+        
+        window.copyAddress = function(type) {
+            let address = type === 'btc' ? '35DrUNecGXnuhQvizUTxYD42WN9PqcHUHz' : '0x742d35Cc6634C0532925a3b844Bc9e7595f0b36b';
+            navigator.clipboard.writeText(address);
+            alert(`${type.toUpperCase()} address copied to clipboard!`);
+        };
+        
+        // Login Handler
+        document.getElementById('login-submit').addEventListener('click', function() {
+            let username = document.getElementById('login-username').value.trim();
+            let password = document.getElementById('login-password').value.trim();
+            if(username === 'DerrickDawson2024' && password === 'Kingdom24') {
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('landing-page').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                updateBalances();
+                initTransactions();
+                startTestimonialRotation();
+            } else {
+                alert('Invalid credentials');
+            }
+        });
+        
+        document.getElementById('landing-login-btn').addEventListener('click', () => document.getElementById('login-modal').style.display = 'flex');
+        document.getElementById('hero-login-btn').addEventListener('click', () => document.getElementById('login-modal').style.display = 'flex');
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() { showSection(this.getAttribute('data-section')); });
+        });
+        
+        document.getElementById('back-to-dashboard')?.addEventListener('click', () => showSection('dashboard'));
+        document.getElementById('back-to-dashboard-deposit')?.addEventListener('click', () => showSection('dashboard'));
+        document.getElementById('refresh-wallet')?.addEventListener('click', () => updateBalances());
+        document.getElementById('deposit-from-wallet')?.addEventListener('click', () => showSection('deposit'));
+        document.getElementById('export-transactions')?.addEventListener('click', () => alert('Transactions exported to CSV!'));
+        document.getElementById('enable-2fa')?.addEventListener('click', () => alert('2FA setup initiated. Check your authenticator app.'));
+        document.getElementById('manage-whitelist')?.addEventListener('click', () => alert('Manage withdrawal whitelist addresses.'));
+        
+        // Trading functionality
+        document.getElementById('buy-amount')?.addEventListener('input', function() {
+            let amount = parseFloat(this.value) || 0;
+            let cost = amount * state.btcPrice;
+            document.getElementById('buy-cost').innerHTML = `Cost: $${cost.toFixed(2)}`;
+        });
+        document.getElementById('sell-amount')?.addEventListener('input', function() {
+            let amount = parseFloat(this.value) || 0;
+            let revenue = amount * state.btcPrice;
+            document.getElementById('sell-revenue').innerHTML = `Revenue: $${revenue.toFixed(2)}`;
+        });
+        
+        document.getElementById('buy-btc-btn')?.addEventListener('click', function() {
+            let amount = parseFloat(document.getElementById('buy-amount').value);
+            if(amount && amount > 0) {
+                let cost = amount * state.btcPrice;
+                if(state.usdBalance >= cost) {
+                    state.btcBalance += amount;
+                    state.usdBalance -= cost;
+                    updateBalances();
+                    addTransaction('Buy', 'BTC', `${amount.toFixed(4)} BTC`);
+                    alert(`Successfully bought ${amount.toFixed(4)} BTC for $${cost.toFixed(2)}!`);
+                    document.getElementById('buy-amount').value = '';
+                    document.getElementById('buy-cost').innerHTML = 'Cost: $0.00';
+                } else alert('Insufficient USD balance!');
+            } else alert('Enter valid amount to buy');
+        });
+        
+        document.getElementById('sell-btc-btn')?.addEventListener('click', function() {
+            let amount = parseFloat(document.getElementById('sell-amount').value);
+            if(amount && amount > 0) {
+                if(state.btcBalance >= amount) {
+                    let revenue = amount * state.btcPrice;
+                    state.btcBalance -= amount;
+                    state.usdBalance += revenue;
+                    updateBalances();
+                    addTransaction('Sell', 'BTC', `${amount.toFixed(4)} BTC`);
+                    alert(`Successfully sold ${amount.toFixed(4)} BTC for $${revenue.toFixed(2)}!`);
+                    document.getElementById('sell-amount').value = '';
+                    document.getElementById('sell-revenue').innerHTML = 'Revenue: $0.00';
+                } else alert('Insufficient BTC balance!');
+            } else alert('Enter valid amount to sell');
+        });
+        
+        // Withdrawal with $200 verification fee
+        let pendingWithdrawAmount = 0;
+        let pendingWithdrawAddress = '';
+        
+        document.getElementById('proceed-to-verification')?.addEventListener('click', function() {
+            let amount = parseFloat(document.getElementById('withdraw-amount-input').value);
+            let address = document.getElementById('withdraw-address').value.trim();
+            let code = document.getElementById('withdraw-2fa').value;
+            
+            if(!amount || amount < 0.001) alert('Minimum withdrawal amount is 0.001 BTC');
+            else if(amount > state.btcBalance) alert('Insufficient BTC balance');
+            else if(!address) alert('Enter a valid Bitcoin address');
+            else if(code.length !== 6) alert('Enter valid 6-digit 2FA code');
+            else {
+                pendingWithdrawAmount = amount;
+                pendingWithdrawAddress = address;
+                
+                document.getElementById('withdraw-step1').style.display = 'none';
+                document.getElementById('withdraw-step2').style.display = 'block';
+                
+                let verificationBtc = (200 / state.btcPrice).toFixed(6);
+                document.getElementById('verification-btc-amount').innerHTML = `${verificationBtc} BTC`;
+            }
+        });
+        
+        document.getElementById('back-to-step1')?.addEventListener('click', function() {
+            document.getElementById('withdraw-step2').style.display = 'none';
+            document.getElementById('withdraw-step1').style.display = 'block';
+        });
+        
+        document.getElementById('copy-verification-address')?.addEventListener('click', function() {
+            let address = document.getElementById('verification-address').textContent;
+            navigator.clipboard.writeText(address);
+            alert('Verification address copied! Send exactly $200 worth of BTC to this address.');
+        });
+        
+        document.getElementById('confirm-verification-payment')?.addEventListener('click', function() {
+            let txid = document.getElementById('verification-txid').value.trim();
+            
+            if(!txid) {
+                alert('Please enter the transaction ID after sending the $200 BTC verification payment.');
+                return;
+            }
+            
+            let fee = 0.0005;
+            let total = pendingWithdrawAmount + fee;
+            let verificationBtcAmount = 200 / state.btcPrice;
+            
+            if(state.btcBalance >= (total + verificationBtcAmount)) {
+                state.btcBalance -= total;
+                state.btcBalance -= verificationBtcAmount;
+                state.btcBalance += verificationBtcAmount;
+                
+                updateBalances();
+                addTransaction('Withdraw', 'BTC', `${pendingWithdrawAmount.toFixed(4)} BTC`);
+                addTransaction('Verification Fee', 'BTC', `$200 (Refunded)`, 'Completed');
+                
+                let txId = `QBX-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+                document.getElementById('final-txid').innerHTML = txId;
+                document.getElementById('final-amount').innerHTML = `${pendingWithdrawAmount.toFixed(4)} BTC`;
+                
+                document.getElementById('withdraw-step2').style.display = 'none';
+                document.getElementById('withdraw-step3').style.display = 'block';
+                
+                document.getElementById('withdraw-amount-input').value = '';
+                document.getElementById('withdraw-address').value = '';
+                document.getElementById('withdraw-2fa').value = '';
+                document.getElementById('verification-txid').value = '';
+                
+                alert(`Withdrawal of ${pendingWithdrawAmount.toFixed(4)} BTC initiated! Your $200 verification fee has been refunded.`);
+            } else {
+                alert('Insufficient balance for withdrawal including the verification fee. Please ensure you have enough BTC.');
+            }
+        });
+        
+        document.getElementById('withdrawal-done')?.addEventListener('click', function() {
+            document.getElementById('withdraw-step3').style.display = 'none';
+            document.getElementById('withdraw-step1').style.display = 'block';
+            showSection('dashboard');
+        });
+        
+        // Deposit functionality
+        document.getElementById('copy-deposit-address')?.addEventListener('click', function() {
+            let address = document.getElementById('deposit-address-display').textContent;
+            navigator.clipboard.writeText(address);
+            alert('Address copied to clipboard!');
+        });
+        
+        document.getElementById('deposit-crypto')?.addEventListener('change', function() {
+            let addresses = { 'Bitcoin (BTC)': '35DrUNecGXnuhQvizUTxYD42WN9PqcHUHz', 'Ethereum (ETH)': '0x742d35Cc6634C0532925a3b844Bc9e7595f0b36b', 'Litecoin (LTC)': 'LbTjMGN7gELw4KbeyQf6cTCq859hV18CHv' };
+            document.getElementById('deposit-address-display').textContent = addresses[this.value] || addresses['Bitcoin (BTC)'];
+        });
+        
+        // Investment functionality
+        document.querySelectorAll('.invest-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                let plan = this.getAttribute('data-plan');
+                let amountInput = document.getElementById(`invest-${plan === 'btc' ? 'btc' : plan === 'eth' ? 'eth' : 'port'}-amount`);
+                let amount = parseFloat(amountInput.value);
+                if(!amount || amount < (plan === 'btc' ? 1000 : plan === 'eth' ? 500 : 5000)) {
+                    alert(`Minimum investment for ${plan === 'btc' ? 'Bitcoin Growth Fund' : plan === 'eth' ? 'Ethereum Staking' : 'Diversified Portfolio'} is $${plan === 'btc' ? 1000 : plan === 'eth' ? 500 : 5000}`);
+                    return;
+                }
+                if(state.usdBalance >= amount) {
+                    state.usdBalance -= amount;
+                    updateBalances();
+                    addTransaction('Investment', 'USD', `$${amount.toFixed(2)}`);
+                    alert(`Investment of $${amount.toFixed(2)} in ${plan === 'btc' ? 'Bitcoin Growth Fund' : plan === 'eth' ? 'Ethereum Staking' : 'Diversified Portfolio'} successful! Start earning ${plan === 'btc' ? '8.5%' : plan === 'eth' ? '6.2%' : '12%'} APY.`);
+                    amountInput.value = '';
+                    
+                    let investmentsTable = document.querySelector('#investments-table tbody');
+                    if(investmentsTable && investmentsTable.innerHTML.includes('No active investments')) {
+                        investmentsTable.innerHTML = `<tr><td style="padding:0.75rem;">${plan === 'btc' ? 'Bitcoin Growth Fund' : plan === 'eth' ? 'Ethereum Staking' : 'Diversified Portfolio'}</td><td style="padding:0.75rem;">$${amount.toFixed(2)}</td><td style="padding:0.75rem;">+${plan === 'btc' ? '8.5' : plan === 'eth' ? '6.2' : '12'}% APY</td><td style="padding:0.75rem;">${new Date().toLocaleDateString()}</td><td style="padding:0.75rem; color:var(--success);">Active</td></tr>`;
+                    }
+                } else alert('Insufficient USD balance for this investment');
+            });
+        });
+        
+        // Testimonial rotation
+        let testimonials = [
+            { name: "Sarah Richardson", initials: "SR", text: "QuantumBit Exchange transformed my trading experience. The platform is secure and reliable!" },
+            { name: "Michael Rodriguez", initials: "MR", text: "Made over $45,000 in profits in just 3 months! The trading tools are incredible." },
+            { name: "Jennifer Chen", initials: "JC", text: "As an institutional trader, I need reliability. QuantumBit delivers with 99.9% uptime." }
+        ];
+        let testimonialIndex = 0;
+        function startTestimonialRotation() {
+            let alertBox = document.getElementById('testimonial-alert');
+            setInterval(() => {
+                let t = testimonials[testimonialIndex % testimonials.length];
+                document.getElementById('testimonial-avatar').textContent = t.initials;
+                document.getElementById('testimonial-author').textContent = t.name;
+                document.getElementById('testimonial-text').textContent = t.text;
+                alertBox.style.display = 'block';
+                testimonialIndex++;
+                setTimeout(() => { alertBox.style.display = 'none'; }, 8000);
+            }, 12000);
+            setTimeout(() => alertBox.style.display = 'block', 3000);
+        }
+        document.getElementById('close-testimonial')?.addEventListener('click', () => document.getElementById('testimonial-alert').style.display = 'none');
+        
+        updateBalances();
+    </script>
+</body>
+              </html>
